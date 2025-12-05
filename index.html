@@ -3,40 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>GroupTix – Find Group</title>
+  <title>GroupTix</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app">
     <header class="app-header">
       <h1 class="app-title">GroupTix</h1>
-      <button type="button" class="icon-button settings-button">⚙</button>
+      <button type="button" class="inbox-button">
+        <img src="https://cdn-icons-png.flaticon.com/512/6753/6753206.png" alt="Inbox" class="inbox-icon">
+      </button>
+      <button type="button" class="settings-button">
+        <img src="https://cdn-icons-png.flaticon.com/512/563/563541.png" alt="Settings" class="settings-icon">
+      </button>
     </header>
 
     <nav class="top-tabs">
-      <button type="button" class="top-tab top-tab-active">Find Group</button>
-      <button type="button" class="top-tab">Explore</button>
-      <button type="button" class="top-tab">Find Seats</button>
-      <button type="button" class="top-tab">Purchase</button>
+      <button type="button" class="top-tab top-tab-active">
+        <span class="tab-text">Group</span>
+      </button>
+      <button type="button" class="top-tab">
+        <span class="tab-text">Explore</span>
+      </button>
+      <button type="button" class="top-tab">
+        <span class="tab-text">Seats</span>
+      </button>
+      <button type="button" class="top-tab top-tab-final">
+        <span class="tab-text">Purchase</span>
+      </button>
     </nav>
 
-    <section class="content">
+    <section class="group-visualizer-mini" id="group-visualizer-mini" style="display: none;">
+      <div class="mini-members">
+        <div class="mini-avatar-wrapper">
+          <img src="https://icons.veryicon.com/png/o/business/bss-business-support-system/an-crown-26.png" alt="Leader" class="mini-crown">
+          <img src="https://img.freepik.com/premium-vector/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3408.jpg" alt="Leader" class="mini-avatar">
+        </div>
+        <img src="https://img.freepik.com/premium-vector/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3408.jpg" alt="Member" class="mini-avatar">
+        <img src="https://img.freepik.com/premium-vector/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3408.jpg" alt="Member" class="mini-avatar">
+        <img src="https://img.freepik.com/premium-vector/default-avatar-profile-icon-social-media-user-image-gray-avatar-icon-blank-profile-silhouette-vector-illustration_561158-3408.jpg" alt="Member" class="mini-avatar">
+      </div>
+    </section>
+
+    <section class="content" id="group-content">
       <section class="hero-text">
         <h2>Find Your Group</h2>
-        <p>
-          Start by searching for a group<br>
-          or share a code with your friends
-        </p>
+        <p>Start by searching for a group<br>or share a code with your friends</p>
       </section>
 
       <section class="invite-section">
         <form class="invite-form">
-          <label class="visually-hidden" for="invite-input">Invite code</label>
-          <input id="invite-input"
-                 class="invite-input"
-                 type="text"
-                 placeholder="Enter invite code...">
-          <button type="button" class="icon-button search-button">🔍</button>
+          <input id="invite-input" class="invite-input" type="text" placeholder="Enter invite code...">
+          <button type="button" class="search-button">
+            <img src="https://cdn-icons-png.flaticon.com/512/54/54481.png" alt="Search" class="search-icon">
+          </button>
         </form>
 
         <section class="divider">
@@ -46,44 +66,255 @@
         </section>
 
         <button type="button" class="share-code-button">
-          <span>Share code</span> <span class="plane-icon">🛫</span>
+          <span>Share code</span> 
+          <img src="https://www.svgrepo.com/show/89880/send-symbol.svg" alt="Send" class="send-icon">
         </button>
+
+        <section class="search-result" id="search-result">
+          <button type="button" class="close-result" id="close-result">×</button>
+          <div class="result-header">
+            <h3 class="result-name">John Smith</h3>
+          </div>
+          <div class="result-details">
+            <p class="result-info"><strong>Party Size:</strong> 4 people</p>
+            <p class="result-info"><strong>Event:</strong> None</p>
+          </div>
+          <button type="button" class="join-button">Join Group</button>
+        </section>
       </section>
+    </section>
+
+    <section class="content explore-content" id="explore-content" style="display: none;">
+      <h2 class="explore-title">Explore Events</h2>
+      <div class="events-container">
+        <div class="event-card">
+          <div class="event-image" style="background-image: url('https://m.media-amazon.com/images/I/71Greqq-o4L._AC_UF894,1000_QL80_.jpg');"></div>
+          <div class="event-info">
+            <h3 class="event-name">Tyler, The Creator - Call Me If You Get Lost Tour</h3>
+            <p class="event-detail"><strong>Genre:</strong> Hip-Hop / Alternative</p>
+            <p class="event-detail"><strong>Venue:</strong> Madison Square Garden</p>
+            <p class="event-detail"><strong>Address:</strong> 4 Pennsylvania Plaza, NY</p>
+            <p class="event-detail"><strong>Date:</strong> Dec 15, 2025 at 8:00 PM</p>
+            <button type="button" class="event-ticket-btn">Get Tickets</button>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-image" style="background-image: url('https://dailyorange.s3.amazonaws.com/wp-content/uploads/2023/04/18212617/Album_-scaled.jpg');"></div>
+          <div class="event-info">
+            <h3 class="event-name">Daniel Caesar - Never Enough Tour</h3>
+            <p class="event-detail"><strong>Genre:</strong> R&B / Soul</p>
+            <p class="event-detail"><strong>Venue:</strong> Barclays Center</p>
+            <p class="event-detail"><strong>Address:</strong> 620 Atlantic Ave, Brooklyn</p>
+            <p class="event-detail"><strong>Date:</strong> Dec 20, 2025 at 7:30 PM</p>
+            <button type="button" class="event-ticket-btn">Get Tickets</button>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-image" style="background-image: url('https://thefader-res.cloudinary.com/private_images/c_limit,w_1024/c_crop,h_390,w_750,x_0,y_194,f_auto,q_auto:eco/18645798_1468838703172906_5958142906920337408_n_tawr4r/18645798_1468838703172906_5958142906920337408_n_tawr4r.jpg');"></div>
+          <div class="event-info">
+            <h3 class="event-name">SZA - SOS Tour</h3>
+            <p class="event-detail"><strong>Genre:</strong> R&B / Neo-Soul</p>
+            <p class="event-detail"><strong>Venue:</strong> MetLife Stadium</p>
+            <p class="event-detail"><strong>Address:</strong> 1 MetLife Stadium Dr, NJ</p>
+            <p class="event-detail"><strong>Date:</strong> Dec 28, 2025 at 8:00 PM</p>
+            <button type="button" class="event-ticket-btn">Get Tickets</button>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-image" style="background-image: url('https://i.guim.co.uk/img/media/e56d2b01bece2c4abbf281357e721e048b3244c8/0_497_7360_4415/master/7360.jpg?width=480&dpr=1&s=none&crop=none');"></div>
+          <div class="event-info">
+            <h3 class="event-name">Grent Perez - Umami Tour</h3>
+            <p class="event-detail"><strong>Genre:</strong> Indie Pop / Soul</p>
+            <p class="event-detail"><strong>Venue:</strong> Prudential Center</p>
+            <p class="event-detail"><strong>Address:</strong> 25 Lafayette St, Newark</p>
+            <p class="event-detail"><strong>Date:</strong> Jan 5, 2026 at 7:00 PM</p>
+            <button type="button" class="event-ticket-btn">Get Tickets</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content seats-content" id="seats-content" style="display: none;">
+      <h2 class="seats-title">Select Seats</h2>
+      
+      <div class="arena-view" id="arena-view">
+        <img src="https://chihealthcenteromaha.com/wp-content/uploads/2025/01/Concert-End-Stage-Seating-Map.png" alt="Stadium Map" class="arena-map">
+        <div class="arena-sections">
+          <button class="arena-section" style="top: 48%; left: 46%; width: 18%; height: 8%;"></button>
+        </div>
+      </div>
+
+      <div class="section-view" id="section-view" style="display: none;">
+        <button class="back-button" id="back-to-arena">← Back to Arena</button>
+        <h3 class="section-title">Floor 2</h3>
+        <div class="section-rows">
+          <button class="section-row available">
+            <span class="row-label">Row 1</span>
+            <span class="row-status">12 seats available</span>
+          </button>
+          <button class="section-row available">
+            <span class="row-label">Row 2</span>
+            <span class="row-status">8 seats available</span>
+          </button>
+          <button class="section-row unavailable">
+            <span class="row-label">Row 3</span>
+            <span class="row-status">Sold out</span>
+          </button>
+          <button class="section-row available">
+            <span class="row-label">Row 4</span>
+            <span class="row-status">15 seats available</span>
+          </button>
+          <button class="section-row available">
+            <span class="row-label">Row 5</span>
+            <span class="row-status">10 seats available</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pricing-view" id="pricing-view" style="display: none;">
+        <button class="back-button" id="back-to-section">← Back to Section</button>
+        <h3 class="pricing-title">Row <span id="selected-row">1</span> - Seat Pricing</h3>
+        <div class="pricing-details">
+          <div class="price-item">
+            <span class="price-label">Price per seat:</span>
+            <span class="price-value">$150</span>
+          </div>
+          <div class="price-item">
+            <span class="price-label">Party size:</span>
+            <span class="price-value">4 people</span>
+          </div>
+          <div class="price-item total">
+            <span class="price-label">Total:</span>
+            <span class="price-value">$600</span>
+          </div>
+        </div>
+        <button class="confirm-seats-btn">Confirm Selection</button>
+      </div>
+    </section>
+
+    <section class="content purchase-content" id="purchase-content" style="display: none;">
+      <h2 class="purchase-title">Payment</h2>
+      
+      <div class="payment-method-section">
+        <h3 class="payment-subtitle">Select Payment Method</h3>
+        <div class="payment-options">
+          <button class="payment-option active" id="group-payment">
+            <span class="option-label">Pay as Group</span>
+            <span class="option-detail">$600 total</span>
+          </button>
+          <button class="payment-option" id="split-payment">
+            <span class="option-label">Split by Person</span>
+            <span class="option-detail">$150 per person</span>
+          </button>
+        </div>
+      </div>
+
+      <form class="payment-form" id="payment-form">
+        <div class="form-group">
+          <label for="card-name">Cardholder Name</label>
+          <input type="text" id="card-name" class="form-input" placeholder="John Doe" autocomplete="off">
+        </div>
+        
+        <div class="form-group">
+          <label for="card-number">Card Number</label>
+          <input type="text" id="card-number" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="off">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="card-expiry">Expiry Date</label>
+            <input type="text" id="card-expiry" class="form-input" placeholder="MM/YY" maxlength="5" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="card-cvv">CVV</label>
+            <input type="text" id="card-cvv" class="form-input" placeholder="123" maxlength="3" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="payment-total">
+          <span class="total-label">Amount to Pay:</span>
+          <span class="total-amount" id="payment-amount">$600</span>
+        </div>
+
+        <button type="submit" class="pay-button">Pay Now</button>
+      </form>
     </section>
 
     <footer class="bottom-nav">
       <button type="button" class="bottom-item bottom-item-active">
-        <span class="bottom-icon">🏠</span>
+        <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png" alt="Home" class="bottom-icon">
         <span class="bottom-label">Home</span>
       </button>
       <button type="button" class="bottom-item">
-        <span class="bottom-icon">💬</span>
+        <img src="https://cdn-icons-png.flaticon.com/512/865/865771.png" alt="Message" class="bottom-icon">
         <span class="bottom-label">Message</span>
       </button>
       <button type="button" class="bottom-item">
-        <span class="bottom-icon">👤</span>
+        <img src="https://cdn-icons-png.flaticon.com/512/6522/6522516.png" alt="Profile" class="bottom-icon">
         <span class="bottom-label">Profile</span>
       </button>
     </footer>
   </main>
 
-  <!-- Simple share overlay -->
+  <section class="inbox-popup" id="inbox-popup">
+    <div class="inbox-popup-header">
+      <h3 class="inbox-popup-title">Pending Invites</h3>
+      <button type="button" class="inbox-popup-close" id="inbox-popup-close">×</button>
+    </div>
+    <div class="inbox-popup-content">
+      <div class="invite-item">
+        <div class="invite-info">
+          <div class="invite-group-name">Example Group</div>
+          <div class="invite-event-info">4 people</div>
+        </div>
+        <div class="invite-actions">
+          <button type="button" class="invite-accept-btn">Accept</button>
+          <button type="button" class="invite-decline-btn">Decline</button>
+        </div>
+      </div>
+      <div class="invite-item">
+        <div class="invite-info">
+          <div class="invite-group-name">Example Group</div>
+          <div class="invite-event-info">3 people</div>
+        </div>
+        <div class="invite-actions">
+          <button type="button" class="invite-accept-btn">Accept</button>
+          <button type="button" class="invite-decline-btn">Decline</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="overlay" id="share-overlay">
     <section class="overlay-panel">
       <h2 class="overlay-title">Share your group code</h2>
       <p class="overlay-code-label">Code</p>
       <p class="overlay-code" id="overlay-code">GTX-1234</p>
-
-      <p class="overlay-sub">Share to friends</p>
-      <ul class="overlay-contacts">
-        <li>Ariana – Messages</li>
-        <li>Jacob – Text</li>
-        <li>Starsun – Group chat</li>
-      </ul>
-
+      <button type="button" class="copy-link-button">Copy Link</button>
       <button type="button" class="overlay-close">Done</button>
     </section>
   </section>
+
+  <section class="confirmation-popup" id="confirmation-popup">
+    <div class="confirmation-content">
+      <h3 class="confirmation-title">Purchase Complete!</h3>
+      <p class="confirmation-text">Your tickets have been secured.</p>
+      <button type="button" class="confirmation-btn" id="confirmation-close">Done</button>
+    </div>
+  </section>
+
+  <section class="queue-popup" id="queue-popup">
+    <div class="queue-content">
+      <h3 class="queue-title">Joining Queue</h3>
+      <div class="queue-bar-container">
+        <div class="queue-bar-fill"></div>
+      </div>
+      <p class="queue-text">Optimizing your position based on group leader priority</p>
+    </div>
+  </section>
+
+  <div id="copy-toast" class="toast">Link copied!</div>
+  <div id="leader-toast" class="toast">John is the group leader</div>
 
   <script src="script.js"></script>
 </body>
