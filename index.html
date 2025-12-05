@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GroupTix – Find Group</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1 class="app-title">GroupTix</h1>
+      <button type="button" class="icon-button settings-button">⚙</button>
+    </header>
+
+    <nav class="top-tabs">
+      <button type="button" class="top-tab top-tab-active">Find Group</button>
+      <button type="button" class="top-tab">Explore</button>
+      <button type="button" class="top-tab">Find Seats</button>
+      <button type="button" class="top-tab">Purchase</button>
+    </nav>
+
+    <section class="content">
+      <section class="hero-text">
+        <h2>Find Your Group</h2>
+        <p>
+          Start by searching for a group<br>
+          or share a code with your friends
+        </p>
+      </section>
+
+      <section class="invite-section">
+        <form class="invite-form">
+          <label class="visually-hidden" for="invite-input">Invite code</label>
+          <input id="invite-input"
+                 class="invite-input"
+                 type="text"
+                 placeholder="Enter invite code...">
+          <button type="button" class="icon-button search-button">🔍</button>
+        </form>
+
+        <section class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-text">or</span>
+          <span class="divider-line"></span>
+        </section>
+
+        <button type="button" class="share-code-button">
+          <span>Share code</span> <span class="plane-icon">🛫</span>
+        </button>
+      </section>
+    </section>
+
+    <footer class="bottom-nav">
+      <button type="button" class="bottom-item bottom-item-active">
+        <span class="bottom-icon">🏠</span>
+        <span class="bottom-label">Home</span>
+      </button>
+      <button type="button" class="bottom-item">
+        <span class="bottom-icon">💬</span>
+        <span class="bottom-label">Message</span>
+      </button>
+      <button type="button" class="bottom-item">
+        <span class="bottom-icon">👤</span>
+        <span class="bottom-label">Profile</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Simple share overlay -->
+  <section class="overlay" id="share-overlay">
+    <section class="overlay-panel">
+      <h2 class="overlay-title">Share your group code</h2>
+      <p class="overlay-code-label">Code</p>
+      <p class="overlay-code" id="overlay-code">GTX-1234</p>
+
+      <p class="overlay-sub">Share to friends</p>
+      <ul class="overlay-contacts">
+        <li>Ariana – Messages</li>
+        <li>Jacob – Text</li>
+        <li>Starsun – Group chat</li>
+      </ul>
+
+      <button type="button" class="overlay-close">Done</button>
+    </section>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

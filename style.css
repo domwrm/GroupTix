@@ -1,0 +1,274 @@
+/* Phone-only layout */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  background-color: #111;
+  color: #ffffff;
+  height: 100vh;
+}
+
+/* Full phone screen app */
+.app {
+  width: 100%;
+  max-width: 23.4375rem;
+  height: 100vh;
+  background-color: #181a1b;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Header */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 2rem 1rem 1.5rem;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.icon-button {
+  border: none;
+  background: none;
+  color: #81e979;
+  font-size: 1.25rem;
+}
+
+.settings-button {
+  position: absolute;
+  right: 1rem;
+  top: 1.4rem;
+}
+
+/* Top tabs */
+
+.top-tabs {
+  display: flex;
+  margin: 0 1rem 2rem;
+  padding: 0.25rem;
+  background-color: #3a3a3c;
+  border-radius: 999px;
+}
+
+.top-tab {
+  flex: 1;
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 0;
+  font-size: 0.85rem;
+  background-color: transparent;
+  color: #f5f5f5;
+}
+
+.top-tab-active {
+  background-color: #81e979;
+  color: #111;
+}
+
+/* Main content */
+
+.content {
+  flex: 1;
+  padding: 0 1.25rem;
+}
+
+.hero-text h2 {
+  margin: 0 0 1rem;
+  text-align: right;
+  font-size: 1.4rem;
+}
+
+.hero-text p {
+  margin: 0 0 2.5rem;
+  text-align: right;
+  font-size: 0.9rem;
+  color: #d0d0d0;
+}
+
+.invite-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Invite form */
+
+.invite-form {
+  display: flex;
+  align-items: center;
+  width: 70%;
+  background-color: #262729;
+  border: 0.125rem solid #ffffff;
+  border-radius: 999px;
+  padding: 0.25rem 0.5rem;
+}
+
+.invite-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.5rem;
+}
+
+.invite-input::placeholder {
+  color: #a0a0a0;
+}
+
+.search-button {
+  font-size: 1.1rem;
+}
+
+/* Divider */
+
+.divider {
+  display: flex;
+  align-items: center;
+  width: 70%;
+  margin: 2rem 0;
+  font-size: 0.85rem;
+  color: #a0a0a0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 0.0625rem;
+  background-color: #3a3a3c;
+}
+
+.divider-text {
+  margin: 0 0.75rem;
+}
+
+/* Share button */
+
+.share-code-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: none;
+  background: none;
+  color: #81e979;
+  font-size: 0.95rem;
+  align-self: flex-start;
+  margin-left: 15%;
+}
+
+.plane-icon {
+  font-size: 1rem;
+}
+
+/* Bottom navigation */
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 1rem 0 1.5rem;
+  border-top: 0.0625rem solid #2b2b2e;
+}
+
+.bottom-item {
+  border: none;
+  background: none;
+  color: #a0a0a0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.75rem;
+  gap: 0.15rem;
+}
+
+.bottom-item-active {
+  color: #81e979;
+}
+
+.bottom-icon {
+  font-size: 1.15rem;
+}
+
+/* Share overlay */
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay-panel {
+  background-color: #181a1b;
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem 1rem;
+  width: 85%;
+}
+
+.overlay-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.overlay-code-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  color: #b0b0b0;
+}
+
+.overlay-code {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #262729;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.overlay-sub {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 0.85rem;
+  color: #b0b0b0;
+}
+
+.overlay-contacts {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.overlay-contacts li + li {
+  margin-top: 0.3rem;
+}
+
+.overlay-close {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background-color: #81e979;
+  color: #111;
+  font-weight: 600;
+  padding: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+/* Hidden label for accessibility-ish without ARIA */
+.visually-hidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  clip: rect(0 0 0 0);
+}
